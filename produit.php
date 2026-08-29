@@ -7,7 +7,10 @@ $stmt = db()->prepare('SELECT * FROM produit WHERE id = ?');
 $stmt->execute([$id]);
 $produit = $stmt->fetch();
 
-if (!$produit) echo 'Produit introuvable';
+if (!$produit) {
+    http_response_code(404);
+    exit('Produit introuvable');
+}
 ?>
 
 <!doctype html>
@@ -25,16 +28,17 @@ if (!$produit) echo 'Produit introuvable';
     <nav>
         <h1><a href="index.php">Protoshop</a></h1>
         <ul>
-            <li><a href="1">Home</a></li>
-            <li><a href="2">Produit</a></li>
-            <li><a href="3"><img src="user-solid.svg" alt=""></a></li>
+            <li><a href="index.php">Home</a></li>
+            <li><a href="admin/index.php"><img src="user-solid.svg" alt="Admin"></a></li>
         </ul>
     </nav>
 </div>
 <div>
     <div class="detail">
         <img src="<?= e(img_url($produit['image'])) ?>" alt="<?= e($produit['nom']) ?>">
-        
+        <h2><?= e($produit['nom']) ?></h2>
+        <p><?= e($produit['description']) ?></p>
+        <p><?= prix((float) $produit['prix']) ?></p>
     </div>
 </div>
 </body>

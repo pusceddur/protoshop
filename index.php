@@ -4,7 +4,7 @@ $produit = db()->query('SELECT * FROM produit ORDER BY id DESC')->fetchAll();
 ?>
 
 <!doctype html>
-<html lang=fr>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -19,8 +19,7 @@ $produit = db()->query('SELECT * FROM produit ORDER BY id DESC')->fetchAll();
         <h1><a href="index.php">Protoshop</a></h1>
         <ul>
             <li><a href="index.php">Home</a></li>
-            <li><a href="produit.php">Produit</a></li>
-            <li><a href="3"><img src="user-solid.svg" alt=""></a></li>
+            <li><a href="admin/index.php"><img src="user-solid.svg" alt="Admin"></a></li>
         </ul>
     </nav>
 </div>
@@ -32,10 +31,10 @@ $produit = db()->query('SELECT * FROM produit ORDER BY id DESC')->fetchAll();
         <div class="grid">
             <?php foreach ($produit as $p): ?>
                 <a class="prod" href="produit.php?id=<?= (int) $p['id'] ?>">
-                    <img src="<?= $p['image'] ?>" alt="<?= $p['description'] ?>">
-                    <h2><?= $p['nom'] ?></h2>
-                    <p><?= $p['description'] ?></p>
-                    <p><?= $p['prix'] ?></p>
+                    <img src="<?= e(img_url($p['image'])) ?>" alt="<?= e($p['nom']) ?>">
+                    <h2><?= e($p['nom']) ?></h2>
+                    <p><?= e($p['description']) ?></p>
+                    <p><?= prix((float) $p['prix']) ?></p>
                 </a>
     <?php endforeach; ?>
         </div>
