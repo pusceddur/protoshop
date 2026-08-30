@@ -1,0 +1,9 @@
+RewriteEngine On
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^produit/([a-z0-9-]+)/?$ produit.php?slug=$1 [L,QSA]
+
+<FilesMatch "(?i)\.(bak|sql|log|ini|old|save|swp)$">
+    Require all denied
+</FilesMatch>

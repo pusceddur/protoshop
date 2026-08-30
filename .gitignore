@@ -1,0 +1,9 @@
+.idea/
+secrets.php
+uploads/*
+!uploads/.gitkeep
+*.bak
+*.old
+*.log
+Thumbs.db
+.DS_Store
