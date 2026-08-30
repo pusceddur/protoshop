@@ -58,4 +58,4 @@ git clone https://github.com/pusceddur/protoshop.git
 
 ## Améliorations prévues
 
-Protection CSRF · hachage du mot de passe administrateur · remontée explicite des erreurs de téléversement · nettoyage des images orphelines · interface publique responsive
+Protection CSRF · hachage du mot de passe administrateur · remontée explicite des erreurs de téléversement · nettoyage des images orphelines · interface publique amelioré et responsive
