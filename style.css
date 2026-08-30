@@ -91,3 +91,13 @@ nav ul li a img{
     width : 100%;
     border-radius : 6px;
 }
+
+.admin {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: #fff;
+}
+
+.login-card {
+    width: 400px;
+}
