@@ -4,11 +4,6 @@ session_start();
 
 const ADMIN_TIMEOUT = 900;
 
-/**
- * Identifiants. Jamais dans ce fichier : il est suivi par git.
- * En production : /home/identifiant/secrets.php, hors de public_html.
- * En local      : secrets.php a la racine du projet, ignore par git.
- */
 function secrets(): array
 {
     static $secrets = null;
@@ -108,10 +103,6 @@ function slug_unique(string $nom, ?int $ignorer = null): string
     }
 }
 
-/**
- * Chemin de base du site, slash final compris.
- * Rend '/protoshop/' en local et '/' sur o2switch, tout seul.
- */
 function base_url(): string
 {
     static $base = null;
@@ -122,15 +113,13 @@ function base_url(): string
     $racine = strtr(__DIR__, DIRECTORY_SEPARATOR, '/');
     $script = strtr(dirname($_SERVER['SCRIPT_FILENAME']), DIRECTORY_SEPARATOR, '/');
 
-    // combien de dossiers separent le script courant de la racine du projet
+
     $niveaux = 0;
     if (stripos($script, $racine) === 0) {
         $reste = trim(substr($script, strlen($racine)), '/');
         $niveaux = $reste === '' ? 0 : substr_count($reste, '/') + 1;
     }
 
-    // on decoupe l'URL a la main : dirname() ne rend pas la meme chose
-    // sous Windows et sous Linux quand le chemin est court ('/admin')
     $morceaux = array_values(array_filter(explode('/', $_SERVER['SCRIPT_NAME']), 'strlen'));
     array_pop($morceaux);
     for ($i = 0; $i < $niveaux; $i++) {

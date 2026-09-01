@@ -24,7 +24,7 @@ $produit = db()->query('SELECT * FROM produit ORDER BY id DESC')->fetchAll();
     </nav>
 </div>
 <div>
-    <h1>Les produits</h1>
+    <h1 class="titre">Les produits</h1>
     <?php if (!$produit): ?>
     <p>Aucun produit</p>
     <?php else: ?>

@@ -61,20 +61,23 @@ nav ul li a img{
 
 .grid {
     display : grid;
-    grid-template-columns : repeat(3, 1fr);
+    grid-template-columns : repeat(4, 1fr);
     grid-template-rows : repeat(3, 1fr);
-    gap : 10px;
-    padding : 80px;
+    padding : 20px;
 }
 
 .prod {
     background-color : #fff;
-    border: 3px solid black;
+    border: 1px solid black;
     border-radius : 10px;
     padding : 10px;
-    width : 280px;
+    margin : 10px;
+    width : 265px;
     height : 300px;
-    overflow : hidden;
+    overflow-x : hidden;
+    text-decoration: none;
+    color: #333;
+    font-family : 'Akaya Kanadaka', cursive;
 }
 
 .prod img {
@@ -85,9 +88,35 @@ nav ul li a img{
     border-radius : 6px;
 }
 
+.detail {
+    background-color : #fff;
+    border: 1px solid black;
+    border-radius : 10px;
+    padding : 10px;
+    margin : 10px;
+    width : 98.7%;
+    font-family : 'Akaya Kanadaka', cursive;
+    height : 500px;
+    overflow-x : hidden;
+    text-decoration: none;
+    color: #333;
+}
+
+.detail h2 {
+    font-size : 30px;
+    padding: 10px;
+}
+.detail p {
+    width: 400px;
+    font-size : 20px;
+    padding-left: 10px;
+}
+
 .detail img {
     display : block;
-    max-width : 400px;
+    max-width : 350px;
+    height : 300px;
+    object-fit : cover;
     width : 100%;
     border-radius : 6px;
 }
@@ -100,4 +129,9 @@ nav ul li a img{
 
 .login-card {
     width: 400px;
+}
+
+.titre {
+    font-family: 'Chango', cursive;
+    text-align: center;
 }

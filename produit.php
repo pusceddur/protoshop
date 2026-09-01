@@ -3,7 +3,6 @@ require __DIR__ . '/config.php';
 
 $slug = $_GET['slug'] ?? '';
 
-// ancienne adresse ?id=9 : redirection permanente vers la nouvelle
 if ($slug === '' && isset($_GET['id'])) {
     $stmt = db()->prepare('SELECT slug FROM produit WHERE id = ?');
     $stmt->execute([(int) $_GET['id']]);
